@@ -10,7 +10,7 @@ Use shears on vines to stop them from growing, exactly like cave (glowberry) vin
 
 ## Installing
 
-Grab a build from [Modrinth](https://modrinth.com/mod/shearable-vines) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/shearable-vines). Fabric builds need [Fabric API](https://modrinth.com/mod/fabric-api).
+Grab a build from [Modrinth](https://modrinth.com/mod/shearable-vines) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/shearable-vines). Fabric builds need [Fabric API](https://modrinth.com/mod/fabric-api). On a multiplayer server only the server needs it; clients can join with or without it.
 
 ## Building from source
 

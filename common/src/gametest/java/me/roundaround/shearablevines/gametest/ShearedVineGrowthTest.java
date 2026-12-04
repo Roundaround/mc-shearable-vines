@@ -1,7 +1,7 @@
 package me.roundaround.shearablevines.gametest;
 
 import me.roundaround.allay.api.gametest.ServerGameTest;
-import me.roundaround.shearablevines.ShearableVinesMod;
+import me.roundaround.shearablevines.ShearedVines;
 import me.roundaround.trove.gametest.GameTestAssertionException;
 import me.roundaround.trove.gametest.ServerTest;
 import me.roundaround.trove.gametest.ServerTestContext;
@@ -45,10 +45,10 @@ public class ShearedVineGrowthTest implements ServerTest {
   private static int ticksUntilGrowth(ServerLevel level, boolean sheared) {
     clear(level);
     level.setBlockAndUpdate(VINE.east(), Blocks.STONE.defaultBlockState());
-    level.setBlockAndUpdate(
-        VINE,
-        Blocks.VINE.defaultBlockState().setValue(VineBlock.EAST, true).setValue(ShearableVinesMod.SHEARED, sheared)
-    );
+    level.setBlockAndUpdate(VINE, Blocks.VINE.defaultBlockState().setValue(VineBlock.EAST, true));
+    if (sheared) {
+      ShearedVines.shear(level, VINE);
+    }
 
     List<BlockState> before = snapshot(level);
     for (int i = 1; i <= RANDOM_TICKS; i++) {
