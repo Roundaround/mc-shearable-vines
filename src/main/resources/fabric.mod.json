@@ -9,24 +9,12 @@
   ],
   "contact": {
     "homepage": "https://modrinth.com/mod/shearable-vines",
-    "sources": "https://github.com/Roundaround/mc-fabric-shearable-vines",
-    "issues": "https://github.com/Roundaround/mc-fabric-shearable-vines/issues"
+    "sources": "https://github.com/Roundaround/mc-shearable-vines",
+    "issues": "https://github.com/Roundaround/mc-shearable-vines/issues"
   },
   "license": "MIT",
-  "icon": "assets/shearablevines/icon.png",
-  "environment": "*",
-  "entrypoints": {
-    "main": [
-      "me.roundaround.shearablevines.ShearableVinesMod"
-    ]
-  },
-  "mixins": [
-    "shearablevines.mixins.json"
-  ],
-  "accessWidener" : "shearablevines.accesswidener",
   "depends": {
-    "fabricloader": ">=0.13.3",
-    "minecraft": "1.21.*",
-    "java": ">=17"
+    "fabricloader": ">=0.15.0",
+    "minecraft": ">=1.21 <=1.21.1"
   }
 }
