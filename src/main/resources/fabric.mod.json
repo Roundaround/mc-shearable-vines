@@ -9,8 +9,12 @@
   ],
   "contact": {
     "homepage": "https://modrinth.com/mod/shearable-vines",
-    "sources": "https://github.com/Roundaround/mc-fabric-shearable-vines",
-    "issues": "https://github.com/Roundaround/mc-fabric-shearable-vines/issues"
+    "sources": "https://github.com/Roundaround/mc-shearable-vines",
+    "issues": "https://github.com/Roundaround/mc-shearable-vines/issues"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": ">=1.21.9 <=1.21.11"
+  }
 }
