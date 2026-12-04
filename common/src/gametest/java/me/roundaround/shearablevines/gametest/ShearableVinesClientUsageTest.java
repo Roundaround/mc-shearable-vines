@@ -1,18 +1,19 @@
 package me.roundaround.shearablevines.gametest;
 
 import me.roundaround.allay.api.gametest.ClientGameTest;
-import me.roundaround.shearablevines.ShearableVinesMod;
+import me.roundaround.shearablevines.ShearedVines;
 import me.roundaround.trove.gametest.ClientTest;
 import me.roundaround.trove.gametest.ClientTestContext;
 import me.roundaround.trove.gametest.ClientWorld;
 import me.roundaround.trove.gametest.GameTestAssertionException;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Boot a world, hang a vine on a solid block, and shear it — the mod's core feature.
- * Asserts the mod-added {@code sheared} block-state property flips from false to true,
- * which is what stops the vine from random-tick growing.
+ * Boot a world, hang a vine on a solid block, and shear it — the mod's core feature. The server
+ * records the vine as sheared, while the block itself stays a plain vanilla vine.
  */
 @ClientGameTest
 public class ShearableVinesClientUsageTest implements ClientTest {
@@ -27,8 +28,7 @@ public class ShearableVinesClientUsageTest implements ClientTest {
       world.teleport(1.5, 65.0, -3.5);
       context.waitTicks(2);
 
-      BlockState before = world.getBlockState(vine);
-      if (before.getValue(ShearableVinesMod.SHEARED)) {
+      if (isSheared(world, vine)) {
         throw new GameTestAssertionException("fresh vine should start un-sheared");
       }
 
@@ -36,10 +36,17 @@ public class ShearableVinesClientUsageTest implements ClientTest {
       world.useItemOn(vine);
       context.waitTicks(2);
 
-      BlockState after = world.getBlockState(vine);
-      if (!after.getValue(ShearableVinesMod.SHEARED)) {
-        throw new GameTestAssertionException("shearing the vine did not set sheared=true");
+      if (!isSheared(world, vine)) {
+        throw new GameTestAssertionException("shearing the vine did not mark it sheared");
+      }
+      BlockState state = world.getBlockState(vine);
+      if (!state.equals(Blocks.VINE.defaultBlockState().setValue(VineBlock.EAST, true))) {
+        throw new GameTestAssertionException("shearing changed the vine's block state: " + state);
       }
     }
+  }
+
+  private static boolean isSheared(ClientWorld world, BlockPos pos) {
+    return world.computeOnServerPlayer((player) -> ShearedVines.isSheared(player.level(), pos));
   }
 }
