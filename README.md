@@ -1,15 +1,19 @@
-# Roundaround's Shearable Vines
+![Shearable Vines](https://imgur.com/yv3lI55.png)
 
-<img src="https://img.shields.io/badge/Loader-Fabric-%23313e51?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/MC-1.19-%23313e51?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Side-Client+Server-%23313e51?style=for-the-badge"/>
+![](https://img.shields.io/badge/Loader-Fabric-313e51?style=for-the-badge)
+![](https://img.shields.io/badge/MC-1.18.2-313e51?style=for-the-badge)
+![](https://img.shields.io/badge/Side-Server-313e51?style=for-the-badge)
 
-Use shears on vines to stop them from growing!
+[![Modrinth Downloads](https://img.shields.io/modrinth/dt/shearable-vines?style=flat&logo=modrinth&color=00AF5C)](https://modrinth.com/mod/shearable-vines)
+[![CurseForge Downloads](https://img.shields.io/curseforge/dt/1502548?style=flat&logo=curseforge&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/shearable-vines)
+[![GitHub Repo stars](https://img.shields.io/github/stars/Roundaround/mc-shearable-vines?style=flat&logo=github)](https://github.com/Roundaround/mc-shearable-vines)
 
-## Download
+[![Support me on Ko-fi](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/donate/kofi-singular-alt_vector.svg)](https://ko-fi.com/roundaround)
 
-https://modrinth.com/mod/roundaround-shearable-vines
+---
 
-## License
+Use shears on vines to stop them from growing! This allows vines to be sheared exactly like cave (glowberry) vines!
 
-This mod is available under the MIT license. Please see the LICENSE file for more info.
+## Server compatibility
+
+On a multiplayer server, only the server needs Shearable Vines. Players can join without it, and having it installed yourself is harmless on servers that don't run it. For singleplayer, install it like any other mod.

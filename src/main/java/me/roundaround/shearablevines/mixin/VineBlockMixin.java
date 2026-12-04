@@ -1,40 +1,28 @@
 package me.roundaround.shearablevines.mixin;
 
+import me.roundaround.shearablevines.ShearedVines;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.VineBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import me.roundaround.shearablevines.ShearableVinesMod;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.VineBlock;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.state.StateManager;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
+import java.util.Random;
 
 @Mixin(VineBlock.class)
 public abstract class VineBlockMixin {
-  @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/VineBlock;setDefaultState(Lnet/minecraft/block/BlockState;)V"), index = 0)
-  private BlockState adjustDefaultState(BlockState blockState) {
-    return blockState.with(ShearableVinesMod.SHEARED, false);
-  }
-
-  @Inject(method = "appendProperties", at = @At(value = "TAIL"))
-  private void appendProperties(StateManager.Builder<Block, BlockState> builder, CallbackInfo info) {
-    builder.add(ShearableVinesMod.SHEARED);
-  }
-
   @Inject(method = "randomTick", at = @At(value = "HEAD"), cancellable = true)
   private void randomTick(
       BlockState blockState,
-      ServerWorld world,
+      ServerLevel world,
       BlockPos blockPos,
       Random random,
-      CallbackInfo info) {
-    if (blockState.get(ShearableVinesMod.SHEARED)) {
+      CallbackInfo info
+  ) {
+    if (ShearedVines.isSheared(world, blockPos)) {
       info.cancel();
     }
   }
