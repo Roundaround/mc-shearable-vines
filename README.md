@@ -16,4 +16,4 @@ Use shears on vines to stop them from growing! This allows vines to be sheared e
 
 ## Server compatibility
 
-On a multiplayer server, only the server needs Shearable Vines. Players can join without it, and having it installed yourself is harmless on servers that don't run it. For singleplayer, install it like any other mod.
+From 3.0.0, only the server needs Shearable Vines on a multiplayer server. Players can join without it, and having it installed yourself is harmless on servers that don't run it. Earlier versions must be on the server and every client, and they don't mix with 3.0.0 on the other side, so update every copy. For singleplayer, install it like any other mod.
