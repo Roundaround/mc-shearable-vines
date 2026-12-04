@@ -11,6 +11,7 @@ allay {
   repository.set("https://github.com/Roundaround/mc-shearable-vines")
   issues.set("https://github.com/Roundaround/mc-shearable-vines/issues")
   logoFile.set("assets/shearablevines/banner.png")
+  requiredSide.set("server")
 
   gametest {
     // Acknowledge the Minecraft EULA for the throwaway worlds the headless
