@@ -1,3 +1,3 @@
 plugins {
-  id("roundalib") version "0.3.6"
+  id("roundalib-gradle") version "1.2.1"
 }
