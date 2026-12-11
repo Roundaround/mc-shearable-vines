@@ -60,7 +60,7 @@ public class LegacyShearedVineMigrationTest implements ServerTest {
       }
 
       CompoundTag chunk = legacyChunk(factory, 20, false);
-      chunk.putString("Status", "minecraft:full");
+      chunk.putString(SerializableChunkData.STATUS_TAG, "minecraft:full");
       SerializableChunkData.parse(server.overworld(), factory, chunk);
     });
 
